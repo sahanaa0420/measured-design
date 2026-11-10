@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+# skill-creator test workspaces and any design/ output from trying the scripts here
+*-workspace/
+/design/

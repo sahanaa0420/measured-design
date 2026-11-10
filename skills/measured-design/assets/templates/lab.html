@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  A technique lab (Phase 3). One file, no build step, real content. Copy to design/labs/<technique>.html.
+  - Put the technique in #stage, driven by the values in PARAMS.
+  - The panel makes a live control per param, a reduced-motion toggle, a mobile-width toggle and an fps readout.
+  - Write the values you settle on into DESIGN.md, and the verdict into design/decisions.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab: TECHNIQUE</title>
+<style>
+  :root { --bg: #ffffff; --text: #111111; --panel: rgba(0, 0, 0, 0.75); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+  #frame { margin: 0 auto; max-width: 100%; transition: max-width 0.3s; }
+  body.mobile #frame { max-width: 390px; outline: 1px dashed rgba(0, 0, 0, 0.3); }
+  #stage { position: relative; min-height: 100vh; overflow: hidden; }
+  #panel { position: fixed; right: 12px; bottom: 12px; z-index: 10; display: grid; gap: 6px; width: 240px; padding: 12px; border-radius: 8px; background: var(--panel); color: #fff; font: 12px/1.4 ui-monospace, monospace; }
+  #panel label { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
+  #panel input[type=range] { grid-column: 1 / -1; width: 100%; }
+  @media (prefers-reduced-motion: reduce) { :root { --reduced: 1; } }
+</style>
+</head>
+<body>
+<div id="frame">
+  <main id="stage">
+    <!-- REAL content from the truth ledger: the actual headline, the actual numbers -->
+    <h1 style="position:relative;z-index:1;padding:15vh 6vw 0;margin:0;font-size:clamp(40px,6vw,72px);line-height:1.05;letter-spacing:-0.02em">The real headline goes here</h1>
+  </main>
+</div>
+<div id="panel"></div>
+<script>
+  // The values you are unsure of. Each becomes a slider.
+  const PARAMS = {
+    speed: { value: 1, min: 0, max: 3, step: 0.05 },
+    density: { value: 0.5, min: 0, max: 1, step: 0.01 },
+  };
+  const state = { reduced: matchMedia('(prefers-reduced-motion: reduce)').matches, running: true };
+
+  // ---- the technique: draw one frame for time t (ms). Keep it pure so a still frame is just draw(0).
+  function draw(t) {
+    // e.g. update a canvas or CSS variables on #stage from PARAMS and t
+    document.getElementById('stage').style.setProperty('--t', (t / 1000) * PARAMS.speed.value);
+  }
+
+  // ---- loop: only while visible, never under reduced motion, with an fps readout
+  let last = performance.now(), frames = 0, fps = 0, acc = 0;
+  function tick(now) {
+    frames++; acc += now - last; last = now;
+    if (acc > 500) { fps = Math.round((frames * 1000) / acc); frames = 0; acc = 0; out.textContent = `${fps} fps`; }
+    if (state.running && !state.reduced && !document.hidden) draw(now);
+    requestAnimationFrame(tick);
+  }
+
+  // ---- panel
+  const panel = document.getElementById('panel');
+  for (const [k, p] of Object.entries(PARAMS)) {
+    const l = document.createElement('label');
+    l.innerHTML = `<span>${k}</span><output>${p.value}</output><input type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${p.value}">`;
+    l.querySelector('input').oninput = (e) => { p.value = +e.target.value; l.querySelector('output').textContent = p.value; if (state.reduced) draw(0); };
+    panel.append(l);
+  }
+  const toggle = (label, fn) => { const b = document.createElement('button'); b.textContent = label; b.onclick = fn; panel.append(b); };
+  toggle('reduced motion', () => { state.reduced = !state.reduced; draw(0); });
+  toggle('mobile width', () => document.body.classList.toggle('mobile'));
+  toggle('pause', () => { state.running = !state.running; });
+  const out = document.createElement('div'); panel.append(out);
+  draw(0);
+  requestAnimationFrame(tick);
+</script>
+</body>
+</html>

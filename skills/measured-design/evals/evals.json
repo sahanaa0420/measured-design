@@ -1,0 +1,23 @@
+{
+  "skill_name": "measured-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I run a tiny neighbourhood bakery in Lisbon called Forno Lento. I need a one-page website, plain HTML/CSS/JS (no framework), that works on phones because most people find us on Instagram. I love the calm, crafted feel of https://www.aesop.com and the warmth of https://tartinebakery.com. Facts: open Tue-Sat 7:30-15:00, Sun 8:00-13:00, closed Mon. Address: Rua da Esperanca 112, 1200-656 Lisboa. Pickup orders by phone or WhatsApp: +351 912 345 678. Bestsellers: pastel de nata (1.40 EUR), sourdough country loaf (5.50 EUR), cardamom bun (2.80 EUR), olive oil focaccia (4.00 EUR). We bake with flour from a mill in Alentejo and our sourdough proves for 36 hours. Sell-out usually by 13:00 on Saturdays. I don't have photos yet.",
+      "expected_output": "A responsive one-page bakery site using only the facts given, with design decisions traceable to measured references and passing contrast/layout/motion checks.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Design and build the main 'This month' screen of my personal budgeting web app, as a single static HTML/CSS/JS page that reads its data from data.json (create it from the data below). I want it to feel as clear and trustworthy as https://monzo.com and as calm as https://linear.app. Data for October 2026: income 4200.00 GBP (salary). Budgets: groceries 450 (spent 312.48), eating out 200 (spent 236.10), transport 160 (spent 88.20), subscriptions 60 (spent 57.97), shopping 250 (spent 141.30). Recent transactions: 28 Oct Tesco -64.12 groceries; 27 Oct TfL -8.20 transport; 26 Oct Dishoom -48.50 eating out; 25 Oct Netflix -10.99 subscriptions; 25 Oct Spotify -11.99 subscriptions; 24 Oct Uniqlo -59.90 shopping; 23 Oct Pret -7.45 eating out; 22 Oct Sainsbury's -41.80 groceries. Savings pot 'Japan trip': 1850 of 3500. It must work at phone width and be usable with a keyboard.",
+      "expected_output": "A data-driven budgeting dashboard screen rendering only the provided data, with clear over-budget states shown by text and glyph not colour alone, passing contrast/layout/motion checks.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Make a landing page for 'Tiny Lab', a summer science camp for kids aged 8-12 in Bristol, UK. Plain HTML/CSS/JS. Parents are the audience but it should feel fun for kids too. I like the playful energy of https://www.duolingo.com and the friendliness of https://www.khanacademy.org, but don't make it look like either. Facts: 3 weeks, 4-22 August 2026, Mon-Fri 9:00-15:30, at Redland Community Hall, BS6 6QS. 16 kids per week, 2 instructors per group (both DBS checked, one is a former secondary-school physics teacher). Price 185 GBP per week, sibling discount 10%. Week themes: Week 1 'Things that fly' (paper rockets, kites), Week 2 'Kitchen chemistry' (slime, crystals, invisible ink), Week 3 'Robots and circuits' (simple circuits, a small rover). Bring a packed lunch. Booking opens 1 March 2026 via a form (link it to #book).",
+      "expected_output": "A playful but trustworthy camp landing page using only the facts given, original (not a Duolingo or Khan Academy clone), passing contrast/layout/motion checks.",
+      "files": []
+    }
+  ]
+}

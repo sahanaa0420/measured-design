@@ -1,0 +1,22 @@
+# Measured Design
+
+> An open-source agent skill (SKILL.md format) that designs websites by evidence instead of vibes. It measures the sites a user loves from their live CSS, keeps a truth ledger so nothing on the page is invented, prototypes risky ideas, writes a spec with a reason for every value, builds from tokens with real content, and verifies the result with scripts for contrast, layout, motion and pixel regressions. It has no house style: the look comes from the user's references and product. Works with Claude Code, Claude.ai and other agents that load SKILL.md skills.
+
+## Core files
+- [SKILL.md](skills/measured-design/SKILL.md): the eight-phase method (brief, truth, measured references, labs, spec, build, verify, feedback as versions)
+- [References research](skills/measured-design/references/02-references.md): choosing, capturing and measuring reference sites; the eight lenses; signature moves; synthesis; originality rules
+- [Verification](skills/measured-design/references/06-verify.md): the self-review loop and the automated checks
+- [AI tells](skills/measured-design/references/ai-tells.md): patterns that make UI read as AI-generated, as an audit rather than a ban list
+
+## Scripts
+- [measure.mjs](skills/measured-design/scripts/measure.mjs): reads type, colour, spacing, shape, buttons, motion, breakpoints and :root tokens from a live page's computed styles
+- [capture.mjs](skills/measured-design/scripts/capture.mjs): a consistent screenshot set per site (hero, full page, mobile, scroll depths)
+- [contrast.mjs](skills/measured-design/scripts/contrast.mjs): WCAG contrast of every text line against the real pixels behind it
+- [layout.mjs](skills/measured-design/scripts/layout.mjs): horizontal overflow, CLS, tap targets, small text at 375 to 1440px
+- [motion.mjs](skills/measured-design/scripts/motion.mjs): stillness under prefers-reduced-motion
+- [freeze.mjs](skills/measured-design/scripts/freeze.mjs): pixel-exact screenshot baselines with diff images
+
+## Install
+- Claude Code: `/plugin marketplace add sahanaa0420/measured-design`, then `/plugin install measured-design@measured-design`
+- Other agents: copy `skills/measured-design/` into the agent's skills folder
+- Scripts: Node 18+ and Playwright (`npm i -D playwright && npx playwright install chromium`)
