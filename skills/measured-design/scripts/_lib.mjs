@@ -41,6 +41,19 @@ export function parseArgs(argv, defaults = {}) {
 
 export const list = (v) => (Array.isArray(v) ? v : String(v ?? '').split(',')).map((s) => s.trim()).filter(Boolean);
 
+/**
+ * Text quoted from a web page is untrusted data: it may contain instructions aimed at an agent reading the report.
+ * This flattens it to one short, inert line (no control or invisible characters, no markdown or HTML specials).
+ */
+export function quote(text, max = 60) {
+  const s = String(text ?? '')
+    .replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, ' ')
+    .replace(/[`<>|*_#\[\]]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return s.length > max ? s.slice(0, max - 1) + '…' : s;
+}
+
 /** "1440x900" -> [1440, 900]; "390" -> [390, 844]. */
 export function size(v, h = 900) {
   const [w, hh] = String(v).split('x').map(Number);
