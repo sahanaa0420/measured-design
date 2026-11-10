@@ -48,10 +48,28 @@ export const list = (v) => (Array.isArray(v) ? v : String(v ?? '').split(',')).m
 export function quote(text, max = 60) {
   const s = String(text ?? '')
     .replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, ' ')
-    .replace(/[`<>|*_#\[\]]/g, ' ')
+    .replace(/[`<>|\[\]]/g, ' ') // no code spans, tags, table breaks or links
     .replace(/\s+/g, ' ')
     .trim();
   return s.length > max ? s.slice(0, max - 1) + '…' : s;
+}
+
+/**
+ * Everything a page script hands back is page-controlled: a hostile page can patch getComputedStyle or the helpers
+ * we inject, so even "measurements" may be text. This walks a result and quotes every string (hex colours and CSS
+ * values come through unchanged, since quote() leaves them alone); numbers that are not finite become null.
+ */
+export function sanitize(v, max = 200) {
+  if (typeof v === 'string') return quote(v, max);
+  if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+  if (typeof v === 'boolean' || v == null) return v ?? null;
+  if (Array.isArray(v)) return v.slice(0, 500).map((x) => sanitize(x, max));
+  if (typeof v === 'object') {
+    const o = {};
+    for (const [k, x] of Object.entries(v).slice(0, 500)) o[quote(k, 80)] = sanitize(x, max);
+    return o;
+  }
+  return null;
 }
 
 /** "1440x900" -> [1440, 900]; "390" -> [390, 844]. */
@@ -120,7 +138,6 @@ export async function wake(page) {
  * letting a 1x1 canvas resolve it to sRGB. Exposed as window.__md.
  */
 export const COLOR_KIT = () => {
-  if (window.__md) return;
   const cv = document.createElement('canvas');
   cv.width = cv.height = 1;
   const cx = cv.getContext('2d', { willReadFrequently: true });

@@ -6,10 +6,11 @@
 // How: it records each text element's colour, hides all text, screenshots the page one viewport at a time, and reads
 // the real background pixels under every line of text. So text over gradients, images, video stills and canvas art
 // is measured, not guessed. Per element it reports the median ratio across the sampled points (the verdict) and the
-// worst point (text that crosses a busy image). Thresholds: 4.5:1, or 3:1 for large text (24px+, or 18.66px+ bold).
+// worst point (text that crosses a busy image). Thresholds: 4.5:1, or 3:1 for large text (24px+, or 18.66px+ bold)
+// and for lone symbols such as ✓ or → (graphical objects, WCAG 1.4.11).
 // Text hidden behind something else at that scroll position is skipped. Exit 1 if any median fails.
 // --near also lists text that passes with little room (under 5.5:1 for body text).
-import { COLOR_KIT, list, open, parseArgs, playwright, wake } from './_lib.mjs';
+import { COLOR_KIT, list, open, parseArgs, playwright, sanitize, wake } from './_lib.mjs';
 
 const a = parseArgs(process.argv.slice(2), { widths: '1440,390', dark: false, query: '', near: false });
 if (!a._.length) {
@@ -32,7 +33,9 @@ function collect() {
     const fg = M.rgba(s.color);
     if (!fg || fg[3] < 0.05) continue; // gradient-clipped text: its own background paints the glyphs
     const size = parseFloat(s.fontSize), bold = +s.fontWeight >= 700;
-    window.__items.push({ el, fg, sample: text.slice(0, 50), need: size >= 24 || (size >= 18.66 && bold) ? 3 : 4.5, size: `${size}px${bold ? ' bold' : ''}`, where: M.path(el), done: false });
+    // a lone symbol (✓, ✗, →, •) is a graphical object under WCAG 1.4.11: 3:1, like an icon
+    const symbol = text.length <= 2 && !/[\p{L}\p{N}]/u.test(text);
+    window.__items.push({ el, fg, sample: text.slice(0, 50), need: symbol || size >= 24 || (size >= 18.66 && bold) ? 3 : 4.5, size: `${size}px${bold ? ' bold' : ''}${symbol ? ' symbol' : ''}`, where: M.path(el), done: false });
   }
   return { count: window.__items.length, height: document.documentElement.scrollHeight };
 }
@@ -116,7 +119,7 @@ for (const url of a._) {
     }
     await wake(page); // reveal-on-scroll content is invisible until it has been scrolled past
     await page.evaluate(COLOR_KIT);
-    const { count, height } = await page.evaluate(collect);
+    const { count, height } = sanitize(await page.evaluate(collect));
     await page.addStyleTag({ content: '*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; text-decoration-color: transparent !important; caret-color: transparent !important; }' });
     const rows = [];
     let skipped = 0;
@@ -128,7 +131,7 @@ for (const url of a._) {
         skipped++;
         continue;
       }
-      rows.push(...(await page.evaluate(sample, shot.toString('base64'))));
+      rows.push(...sanitize(await page.evaluate(sample, shot.toString('base64')))); // page text, quoted
     }
     const fails = rows.filter((r) => r.median < r.need).sort((x, y) => x.median - y.median);
     const uneven = rows.filter((r) => r.median >= r.need && r.worst < r.need);

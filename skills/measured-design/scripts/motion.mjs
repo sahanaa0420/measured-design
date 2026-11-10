@@ -7,7 +7,7 @@
 // --gap ms apart at each stop; any difference means something still moves there. It also lists infinite animations
 // still running under reduced motion (with the element they run on), and, for contrast, how many run without it.
 // Exit 1 if anything moves under reduced motion.
-import { open, parseArgs, playwright } from './_lib.mjs';
+import { open, parseArgs, playwright, sanitize } from './_lib.mjs';
 
 const a = parseArgs(process.argv.slice(2), { width: '1440', height: '900', gap: '2000', dark: false, query: '' });
 if (!a._.length) {
@@ -39,13 +39,13 @@ for (const url of a._) {
     await loose.close();
     continue;
   }
-  const normal = (await lp.evaluate(running)).length;
+  const normal = sanitize(await lp.evaluate(running)).length;
   await loose.close();
 
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, colorScheme: a.dark ? 'dark' : 'light', reducedMotion: 'reduce', deviceScaleFactor: 1 });
   const page = await ctx.newPage();
   await open(page, target, { consent: false });
-  const still = await page.evaluate(running);
+  const still = sanitize(await page.evaluate(running));
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   const moving = [];
   for (let y = 0; y < height; y += H) {

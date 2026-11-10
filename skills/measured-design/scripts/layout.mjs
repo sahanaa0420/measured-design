@@ -6,7 +6,7 @@
 // Per width: sideways scroll (page scrollWidth, and each element past the viewport edge that no ancestor clips),
 // cumulative layout shift over load and a full scroll (target under 0.1), images without intrinsic size, tap targets
 // under 24x24px on narrow widths, and text under 12px. Exit 1 on sideways scroll or CLS over 0.1.
-import { list, open, parseArgs, playwright, wake } from './_lib.mjs';
+import { list, open, parseArgs, playwright, sanitize, wake } from './_lib.mjs';
 
 const a = parseArgs(process.argv.slice(2), { widths: '375,768,1024,1280,1440', dark: false, query: '' });
 if (!a._.length) {
@@ -68,7 +68,7 @@ for (const url of a._) {
       continue;
     }
     await wake(page);
-    const r = await page.evaluate(inspect, w < 600);
+    const r = sanitize(await page.evaluate(inspect, w < 600)); // page text and class names, quoted
     const bad = r.sw > r.vw || r.pastN > 0 || r.cls > 0.1;
     if (bad) failed++;
     console.log(`  ${bad ? '✗' : '✓'} ${w}px: scrollWidth ${r.sw}/${r.vw}, ${r.pastN} past the edge, CLS ${r.cls}, ${r.unsized} unsized images${w < 600 ? `, ${r.tinyN} small tap targets` : ''}, ${r.smallN} text under 12px`);

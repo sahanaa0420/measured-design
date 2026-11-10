@@ -14,7 +14,7 @@
 // A manifest <slug>.json lists the files, the final URL, the title and the viewports.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { open, parseArgs, playwright, size, slug, wake } from './_lib.mjs';
+import { open, parseArgs, playwright, quote, size, slug, wake } from './_lib.mjs';
 
 const a = parseArgs(process.argv.slice(2), { out: 'design/references/shots', depth: '6', desktop: '1440x900', mobile: '390x844', dark: false, fullMax: '9000', wait: '1200' });
 if (!a._.length) {
@@ -60,7 +60,8 @@ for (const url of a._) {
         files.push(`${name}-el${i + 1}.png`);
       }
     }
-    const meta = { url, finalUrl: page.url(), title: await page.title(), scheme, desktop: [dw, dh], mobile: [mw, mh], height };
+    // the title and final address come from the page: quoted, since an agent reads this manifest
+    const meta = { url, finalUrl: quote(page.url(), 300), title: quote(await page.title(), 160), scheme, desktop: [dw, dh], mobile: [mw, mh], height: Number(height) || null };
     await ctx.close();
 
     const mctx = await browser.newContext({ viewport: { width: mw, height: mh }, colorScheme: scheme, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
