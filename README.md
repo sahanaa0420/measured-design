@@ -1,5 +1,10 @@
 # Measured Design
 
+[![MIT license](https://img.shields.io/badge/license-MIT-black)](LICENSE)
+[![Version 0.2.0](https://img.shields.io/badge/version-0.2.0-black)](https://github.com/sahanaa0420/measured-design/releases)
+[![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-black)](#install)
+[![SKILL.md](https://img.shields.io/badge/format-SKILL.md-black)](skills/measured-design/SKILL.md)
+
 **Vibe design is out.** Measured Design is an open-source agent skill that designs websites the way a senior designer-engineer does: it asks you up to three sharp questions, studies the sites you love, measures them from their live CSS, prototypes the risky parts, writes a spec with a reason for every choice, builds with your real content, proves the result with automated checks, and only builds the production version, in a stack it recommends, once you've approved the design.
 
 It works with **Claude Code**, **Claude.ai**, and any coding agent that reads the open `SKILL.md` format (Codex, Cursor, Gemini CLI and others).
@@ -15,6 +20,18 @@ agent: (captures and measures Tartine, writes a truth ledger from your facts, te
 ```
 
 That is a real run from the test suite, not a mock-up.
+
+## Quick start
+
+In Claude Code:
+
+```
+/plugin marketplace add sahanaa0420/measured-design
+/plugin install measured-design@measured-design
+/measured-design landing page for my app, light theme like notion.com, dark like linear.app
+```
+
+It asks up to three questions, builds and checks a prototype, asks for your approval, then builds production in a stack you pick. Other agents and Claude.ai: see [Install](#install). The full walkthrough is in [How to use it](#how-to-use-it).
 
 ## Why AI-made websites look AI-made
 
