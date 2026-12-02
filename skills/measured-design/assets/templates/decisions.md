@@ -41,6 +41,13 @@
 ## Versions
 ### v1 (<date>)
 - 
+- **Review:** <!-- approved / changes requested: their words -->
+
+## Stack (Phase 8)
+- **Chosen:** <!-- stack, and whether the user picked it, accepted the recommendation, or a codebase set it -->
+- **Why:** <!-- one line tied to the brief -->
+- **Defaults taken:** <!-- CSS approach, fonts, package manager, hosting suggestion -->
+- **Parity:** <!-- freeze.mjs result against the approved baseline; checks with numbers -->
 
 ## Taste
 <!-- What the user loves and hates, in their words. -->

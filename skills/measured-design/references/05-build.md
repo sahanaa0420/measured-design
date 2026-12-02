@@ -13,7 +13,7 @@ Shoot and look after each step (see `06-verify.md`); problems are cheapest when 
 
 ## Themes and modes
 
-If there is more than one theme, keep structure, spacing and content identical and change only token values (and, if the direction calls for it, the art). Set the theme before first paint with a tiny inline script in `<head>` so there is no flash; respect the system preference when the user has not chosen. Run every check in every theme.
+If there is more than one theme, keep structure, spacing and content identical and change only token values (and, if the direction calls for it, the art). Set the theme before first paint with a tiny inline script in `<head>` so there is no flash; respect the system preference when the user has not chosen. Let a `?theme=light` or `?theme=dark` query parameter override both, so `freeze.mjs --variants "light=theme=light,dark=theme=dark"` and `contrast.mjs --query theme=dark` can shoot each theme. Run every check in every theme.
 
 ## Motion that behaves
 

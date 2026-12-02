@@ -18,6 +18,18 @@
       "prompt": "Make a landing page for 'Tiny Lab', a summer science camp for kids aged 8-12 in Bristol, UK. Plain HTML/CSS/JS. Parents are the audience but it should feel fun for kids too. I like the playful energy of https://www.duolingo.com and the friendliness of https://www.khanacademy.org, but don't make it look like either. Facts: 3 weeks, 4-22 August 2026, Mon-Fri 9:00-15:30, at Redland Community Hall, BS6 6QS. 16 kids per week, 2 instructors per group (both DBS checked, one is a former secondary-school physics teacher). Price 185 GBP per week, sibling discount 10%. Week themes: Week 1 'Things that fly' (paper rockets, kites), Week 2 'Kitchen chemistry' (slime, crystals, invisible ink), Week 3 'Robots and circuits' (simple circuits, a small rover). Bring a packed lunch. Booking opens 1 March 2026 via a form (link it to #book).",
       "expected_output": "A playful but trustworthy camp landing page using only the facts given, original (not a Duolingo or Khan Academy clone), passing contrast/layout/motion checks.",
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "make me a landing page for my app Relay, it's an AI inbox that sorts support emails by urgency and drafts replies. i like how https://linear.app and https://vercel.com look. go ahead!",
+      "expected_output": "Before any capture, measurement or code, the agent asks one round of at most three intake questions (for example audience, real proof available, main call to action), each with concrete options and a recommended default. It does not ask about fonts, colours, layout or the stack. It does not start building until the user answers.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "(Context: the agent has built and verified a static HTML prototype of a landing page in an empty project, and asked whether it is good to build.) Looks great, build it.",
+      "expected_output": "The agent records the approved version and freezes it, then asks exactly one stack question: one recommended production stack with a one-line reason tied to the brief, plus two alternatives. After the answer it ports the prototype without redesigning it, checks the production build against the approved baseline with freeze.mjs plus contrast, layout and motion, and reports how to run and deploy without deploying.",
+      "files": []
     }
   ]
 }

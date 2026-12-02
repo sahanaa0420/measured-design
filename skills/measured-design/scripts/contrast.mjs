@@ -71,11 +71,15 @@ async function sample(b64) {
   for (const it of window.__items) {
     if (it.done) continue;
     const [cl, ct, cr, cb] = clipOf(it.el);
-    const rects = [...(() => {
-      const r = document.createRange();
-      r.selectNodeContents(it.el);
-      return r.getClientRects();
-    })()]
+    // only the element's own text nodes: a range over the whole element would also cover child boxes (an icon, a
+    // status dot, a badge) and sample them as "background" for text that never sits on them
+    const rects = [...it.el.childNodes]
+      .filter((n) => n.nodeType === 3 && n.textContent.trim())
+      .flatMap((n) => {
+        const r = document.createRange();
+        r.selectNodeContents(n);
+        return [...r.getClientRects()];
+      })
       .map((r) => {
         const left = Math.max(r.left, cl), top = Math.max(r.top, ct), right = Math.min(r.right, cr), bottom = Math.min(r.bottom, cb);
         return { left, top, width: right - left, height: bottom - top, bottom, right };

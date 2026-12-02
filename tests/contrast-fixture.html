@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>contrast.mjs fixture</title></head>
+<body style="background:#fff;color:#333;font:16px/1.5 sans-serif;margin:40px">
+  <!-- the one real failure: #bbb on white is 1.9:1 -->
+  <p style="color:#bbb">Genuinely too light text</p>
+  <!-- passes: a coloured dot beside dark text must not be sampled as the text's background -->
+  <p><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#0f7b6c"></i> Dark text beside a teal dot</p>
+  <!-- passes: a badge child has its own text and background; the parent's text never sits on it -->
+  <p>Plain dark text <span style="background:#c00;color:#fff;padding:0 4px">badge</span></p>
+</body>
+</html>

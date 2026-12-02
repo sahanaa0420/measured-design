@@ -32,6 +32,18 @@
 - [ ] freeze.mjs (once a version is accepted)
 - [ ] Project lint, types, tests, build
 
+## Review gate (Phase 7)
+- [ ] Showed where to open it, screenshots at 1440 and 390 in every theme, check numbers, placeholders
+- [ ] Asked "good to build, or what should change?" and waited
+- [ ] Approved version recorded and frozen
+
+## Production parity (Phase 8)
+- [ ] Stack asked once (or taken from the codebase) and recorded
+- [ ] Production build served, not the dev server
+- [ ] freeze.mjs against the approved baseline: differences explained
+- [ ] contrast, layout and motion rerun on production; lint, types, build pass
+- [ ] Run and deploy commands in the hand-off; nothing deployed without the user
+
 ## Copy
 - [ ] Specific, in the product's voice, sentence case where it fits the references
 - [ ] AI-tells audit done; kept tells written down with a reason

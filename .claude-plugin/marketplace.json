@@ -6,12 +6,12 @@
   },
   "metadata": {
     "description": "Measured Design: an open-source agent skill that designs websites by evidence instead of vibes. It measures the sites you love from their live CSS, builds from your real content, and proves the result with automated checks.",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
     {
       "name": "measured-design",
-      "description": "Design or redesign websites, landing pages and app UIs like a senior designer-engineer: truth ledger, measured references, technique labs, a spec with reasons, a token-first build, and checks for contrast, layout, motion and pixel regressions.",
+      "description": "Design or redesign websites, landing pages and app UIs like a senior designer-engineer: up to three intake questions, a truth ledger, measured references, technique labs, a spec with reasons, a token-first prototype with checks for contrast, layout, motion and pixel regressions, an approval gate, then a production build in a stack it recommends and you approve.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/measured-design"]

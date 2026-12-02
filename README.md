@@ -1,6 +1,6 @@
 # Measured Design
 
-**Vibe design is out.** Measured Design is an open-source agent skill that designs websites the way a senior designer-engineer does: it studies the sites you love, measures them from their live CSS, prototypes the risky parts, writes a spec with a reason for every choice, builds with your real content, and proves the result with automated checks.
+**Vibe design is out.** Measured Design is an open-source agent skill that designs websites the way a senior designer-engineer does: it asks you up to three sharp questions, studies the sites you love, measures them from their live CSS, prototypes the risky parts, writes a spec with a reason for every choice, builds with your real content, proves the result with automated checks, and only builds the production version, in a stack it recommends, once you've approved the design.
 
 It works with **Claude Code**, **Claude.ai**, and any coding agent that reads the open `SKILL.md` format (Codex, Cursor, Gemini CLI and others).
 
@@ -34,14 +34,16 @@ It has **no house style**. Every visual decision comes from your references, you
 
 ## How it works
 
-1. **Brief:** at most three questions: who it is for, which sites they love (or hate), and hard constraints.
+0. **Intake:** one round of at most three questions, before any research or code. It asks only what would change the result (who the page must convince, what real proof exists, where the main button goes), each with a recommended answer you can accept in one click.
+1. **Brief:** your answers, plus any assumptions it had to make, written down where you can overrule them.
 2. **Truth:** reads your product (repo, docs, UI, data) and writes a ledger of what can be claimed.
 3. **References, measured:** captures each reference (desktop hero, full page, mobile, scroll depths) and measures its type, colour, spacing, shape, buttons, motion, breakpoints and declared tokens. Then it names each site's *signature moves* and combines moves from several sites with the product's own character, so the result is new rather than a clone.
 4. **Direction and labs:** one paragraph of direction, and a throwaway prototype for anything risky.
 5. **Spec:** `DESIGN.md` with concrete tokens and components, plus a decision log.
-6. **Build:** tokens first, real content, every state, motion that respects reduced-motion preferences.
+6. **Prototype:** plain HTML, CSS and JS (or your existing codebase): tokens first, real content, every state, motion that respects reduced-motion preferences.
 7. **Verify:** looks at its own screenshots at several widths, then runs the checks and fixes causes, not symptoms.
-8. **Feedback becomes versions:** finds exactly what you meant by "looks off", changes one thing, shows before and after, and remembers your taste.
+8. **Review gate:** shows you the prototype, screenshots and check results, and asks: good to build, or what should change? Each change is located exactly ("looks off" becomes a measured fix), shown before and after, and recorded as a version, until you approve.
+9. **Stack and production:** recommends one stack for your project (Astro, Next.js, keep it static, or whatever your codebase already uses), asks you once, then ports the approved design without redesigning it and proves the production build still matches, pixel for pixel.
 
 ## Install
 
@@ -62,14 +64,63 @@ The measuring and checking scripts need Node 18+ and Playwright, once per projec
 npm i -D playwright && npx playwright install chromium
 ```
 
-## Use it
+## How to use it
 
-Just ask for design work. The skill triggers on requests like:
+### Start it
+
+In Claude Code, call it by name with your request:
+
+```
+/measured-design Landing page for AgentFlow AI, our multi-agent workflow platform.
+Light theme like notion.com, dark theme like linear.app. (paste your product description)
+```
+
+Or just ask for design work; the skill triggers on its own for requests like:
 
 - "Build a landing page for my app. I like the calm of linear.app and the warmth of mailchimp.com."
 - "Our pricing page looks generic and AI-made. Make it feel premium."
 - "Redesign my portfolio. Here are three sites I love: ..."
 - "Restyle the dashboard so it matches these screenshots."
+
+### What happens next
+
+You're asked for input at three moments. Everything in between runs on its own.
+
+| When | It asks | You answer |
+|---|---|---|
+| **1. At the start** | Up to three questions, such as who the page must convince first, what real proof you have, and what the main button should do. Each has a recommended option. | Click an option per question, or type your own. "Defaults are fine" is a complete answer. |
+| **2. After the prototype** | It shows you where to open the prototype, screenshots at desktop and mobile in every theme, and the check results, then asks: **good to build, or what should change?** | "Looks good", or describe what to change ("the hero feels busy", "make the dark theme warmer"). It fixes, shows before and after, and asks again until you approve. |
+| **3. Once, after approval** | Its recommended production stack, with a one-line reason and two alternatives. If your project already has a stack, it tells you which one it found and skips this question. | Pick one, or "you choose". It builds, then proves the production version matches the approved prototype. |
+
+### A short session (illustrative)
+
+```
+you:    /measured-design landing page for AgentFlow AI, light like notion.com, dark like linear.app
+agent:  Three quick questions:
+        1. Who should this page convince first?   [Teams evaluating automation (Recommended)] [Developers] [Ops leads]
+        2. What real proof can the page show?     [None yet, keep it to the product (Recommended)] [Screenshots] [Logos] [Metrics]
+        3. What should the main button do?        [Waitlist] [Book a demo] [Sign up] [Placeholder for now (Recommended)]
+you:    (clicks the recommended options)
+agent:  (measures Notion and Linear, writes the truth ledger, DESIGN.md, builds and checks the prototype)
+        Prototype: index.html (http://localhost:4173). Screenshots: light and dark, 1440 and 390.
+        Contrast 0 failures, layout clean at 375 to 1440, reduced motion 7 of 7 still.
+        Placeholders: CTA link, logo. Good to build, or what should change?
+you:    the plan section feels detached, otherwise great
+agent:  (fixes it, shows before and after) Better? ... you: yes, build it
+agent:  Stack: Astro (Recommended): mostly static page, the live console becomes one small island.
+        Or Next.js if your app will live in the same repo, or keep the static HTML.
+you:    astro
+agent:  (ports it, then checks production against the approved prototype) Parity: 4 of 4 shots
+        match; contrast, layout and motion all pass. Run: npm run dev. Deploy: npm run build, then ...
+```
+
+### Tips
+
+- **Give it URLs** of sites you love, and say what you love about each. It measures them from their live CSS.
+- **Give it real facts:** features, prices, hours, numbers. It won't invent proof, so anything missing becomes a clearly marked placeholder.
+- **In a hurry?** Say "no questions" and it skips the intake, writing its assumptions at the top of its first report instead.
+- **Already have a codebase?** It builds the prototype inside it, and there's no stack question.
+- **Where things land:** `design/` (brief, truth ledger, measured references, decisions, screenshots), `DESIGN.md` (the spec), and your page or app code.
 
 ## The scripts
 
@@ -98,6 +149,12 @@ No. References are treated as evidence for decisions, not templates. The skill t
 **Does it have a visual style?**
 No. It is a process. The look comes from your references and your product. A brutalist portfolio and a calm banking dashboard both come out of it, looking nothing alike.
 
+**Will it ask me a lot of questions?**
+No. One round of at most three at the start, one "good to build, or what should change?" after the prototype, and one stack question after you approve. You can skip the first round by saying "no questions".
+
+**Which stack does it build in?**
+Whatever your project already uses. For a new project it recommends one from the job (Astro for a mostly static marketing site, Next.js when an app will share the codebase, plain HTML for a single page you just want to host) and asks you once. It never deploys anything without you.
+
 **Do I need references?**
 They help most, but no. Without any, it proposes six to nine candidate sites across a few directions, captures them, and lets you point at what you like.
 
@@ -121,12 +178,19 @@ skills/measured-design/
   references/              one file per phase, plus an AI-tells audit
   scripts/                 capture, measure, contrast, layout, motion, freeze
   assets/templates/        brief, truth ledger, reference sites, DESIGN.md, decisions, review checklist, lab.html
+tests/                     regression checks for the scripts
 .claude-plugin/            marketplace manifest for one-command install in Claude Code
 ```
 
 ## Contributing
 
 Issues and pull requests are welcome, especially new checks, better measurements, and reports of sites where `measure.mjs` reads something wrong (include the URL and what you expected).
+
+Before a pull request that touches the scripts, run the regression checks (needs Playwright, as above):
+
+```bash
+node tests/contrast.test.mjs
+```
 
 ## License
 

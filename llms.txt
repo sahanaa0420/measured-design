@@ -1,11 +1,13 @@
 # Measured Design
 
-> An open-source agent skill (SKILL.md format) that designs websites by evidence instead of vibes. It measures the sites a user loves from their live CSS, keeps a truth ledger so nothing on the page is invented, prototypes risky ideas, writes a spec with a reason for every value, builds from tokens with real content, and verifies the result with scripts for contrast, layout, motion and pixel regressions. It has no house style: the look comes from the user's references and product. Works with Claude Code, Claude.ai and other agents that load SKILL.md skills.
+> An open-source agent skill (SKILL.md format) that designs websites by evidence instead of vibes. It measures the sites a user loves from their live CSS, keeps a truth ledger so nothing on the page is invented, prototypes risky ideas, writes a spec with a reason for every value, builds from tokens with real content, and verifies the result with scripts for contrast, layout, motion and pixel regressions. It asks the user at three moments only: up to three intake questions at the start, approve-or-change after the prototype, and one stack question before the production build. It has no house style: the look comes from the user's references and product. Works with Claude Code, Claude.ai and other agents that load SKILL.md skills.
 
 ## Core files
-- [SKILL.md](skills/measured-design/SKILL.md): the eight-phase method (brief, truth, measured references, labs, spec, build, verify, feedback as versions)
+- [SKILL.md](skills/measured-design/SKILL.md): the method: intake questions and brief, truth, measured references, labs, spec, prototype, verify, review gate, stack and production
 - [References research](skills/measured-design/references/02-references.md): choosing, capturing and measuring reference sites; the eight lenses; signature moves; synthesis; originality rules
+- [Intake](skills/measured-design/references/00-intake.md): choosing the three intake questions; question bank and worked example
 - [Verification](skills/measured-design/references/06-verify.md): the self-review loop and the automated checks
+- [Production](skills/measured-design/references/08-production.md): recommending a stack, asking once, porting without redesigning, proving parity
 - [AI tells](skills/measured-design/references/ai-tells.md): patterns that make UI read as AI-generated, as an audit rather than a ban list
 
 ## Scripts

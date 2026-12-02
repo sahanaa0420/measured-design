@@ -1,4 +1,17 @@
-# Phase 7: Feedback becomes versions
+# Phase 7: Review gate, then feedback becomes versions
+
+## The gate
+
+After Phase 6, stop and hand the prototype over. Show, in this order:
+1. Where to open it: the file path and the local URL.
+2. Screenshots at 1440 and 390, in every theme.
+3. The direction in one line.
+4. Check results with numbers, including anything that failed.
+5. What is still a placeholder.
+
+Then ask one question: "Is it good to build for production, or what should change?" With a question tool, the options are "Looks good, build it" and "Changes needed" (details through "Other"). Wait for the answer; approval is the user's to give. After each round of changes, come back here with the before and after and ask again. When they approve: record the approved version, freeze it (`freeze.mjs --update`), and go to Phase 8.
+
+## Feedback
 
 Users rarely speak in tokens. "It looks odd" is precise once you find what they are looking at; your job is to find it, not to make them translate.
 

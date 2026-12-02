@@ -2,6 +2,13 @@
 
 <!-- Phase 0. One page. Fill what the user told you; mark your own assumptions "(assumed)". -->
 
+## Intake (one round, at most three questions)
+| Question | Answer | What it decided |
+|---|---|---|
+|  |  |  |
+
+<!-- If the user said not to ask, write "Intake skipped at the user's request" and list the assumptions here. -->
+
 ## The job
 - **What we are making:** <!-- landing page / redesign of X / dashboard screen / portfolio -->
 - **For whom:** <!-- the specific reader, and what they already know -->
